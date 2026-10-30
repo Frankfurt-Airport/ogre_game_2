@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4d3e2673d62e1214ca86942f367acf9b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 131771
+  packageName: Mossy Stone Arch PBR
+  packageVersion: 1.0
+  assetPath: Assets/Mossy Stone Arch PBR/Prefabs/mossy_stone_arch.prefab
+  uploadId: 275026

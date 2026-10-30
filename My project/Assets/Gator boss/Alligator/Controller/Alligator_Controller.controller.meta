@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ec2df050888c8584bb84bbb7ff1aa407
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 280650
+  packageName: 01_Alligator
+  packageVersion: 1.0
+  assetPath: Assets/Hatogame_new/Alligator/Controller/Alligator_Controller.controller
+  uploadId: 652843
