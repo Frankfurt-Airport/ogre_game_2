@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7996a9efdcacda44f9d7ff14a70ab3de
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Materials/House/MC_Glass_Medieval.mat
+  uploadId: 799168

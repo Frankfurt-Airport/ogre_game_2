@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 31dc17272fb1279468629512be6e5edd
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/MC_Leaves.shader
+  uploadId: 799168

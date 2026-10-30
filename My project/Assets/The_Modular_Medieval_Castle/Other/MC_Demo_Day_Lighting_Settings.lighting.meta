@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 91c130cff99835a49a0248b8796b26d8
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4890085278179872738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/MC_Demo_Day_Lighting_Settings.lighting
+  uploadId: 799168

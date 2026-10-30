@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: fbe1a71d127f51d40bbc852143d366df
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/MC_Candle_Flame.shader
+  uploadId: 799168

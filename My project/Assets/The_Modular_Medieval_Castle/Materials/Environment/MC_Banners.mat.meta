@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8b90e4f0566f4b14a82ffb4b1cc70c6f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Materials/Environment/MC_Banners.mat
+  uploadId: 799168

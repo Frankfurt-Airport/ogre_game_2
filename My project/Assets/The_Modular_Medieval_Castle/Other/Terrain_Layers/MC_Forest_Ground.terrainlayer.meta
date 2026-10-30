@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 38715b0f9b937424fb17f652ad1141c6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/Terrain_Layers/MC_Forest_Ground.terrainlayer
+  uploadId: 799168

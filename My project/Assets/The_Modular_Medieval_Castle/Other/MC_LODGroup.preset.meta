@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c2859c158b1d6bd4fa537a81dc1e9540
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2655988077585873504
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/MC_LODGroup.preset
+  uploadId: 799168

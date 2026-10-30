@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b13dad8327e72f648ba703800f2dbbe9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Other/Terrain_Layers/MC_Cobblestone_A.terrainlayer
+  uploadId: 799168

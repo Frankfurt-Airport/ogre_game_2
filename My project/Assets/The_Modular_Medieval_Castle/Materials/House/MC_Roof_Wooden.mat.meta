@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 39be5adb515841f4ea9de5a1712c0408
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 323913
+  packageName: The Modular Medieval Castle
+  packageVersion: 1.0
+  assetPath: Assets/The_Modular_Medieval_Castle/Materials/House/MC_Roof_Wooden.mat
+  uploadId: 799168
