@@ -1,0 +1,39 @@
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.AI;
+public class GoblinController : MonoBehaviour
+{
+    public float fieldOfView = 10f;
+    private Animator animator;
+    Transform target;
+    NavMeshAgent agent;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        target = PlayerTracker.instance.player.transform;
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float distance = Vector3.Distance(target.position, transform.position);
+        if(distance <= fieldOfView)
+        {
+            agent.SetDestination(target.position);
+            animator.Play("run");
+        }
+        if(distance > fieldOfView)
+        {
+            animator.Play("Idle2");
+        }
+    }
+    // this chunk of code is to draw the enemy's field of view in the editor
+    // so i can see where it is       
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, fieldOfView);
+    }
+}
