@@ -31,7 +31,7 @@ public class PlayerCombat : MonoBehaviour
     public void OnAttack()
     {
         isBigAttacking = Input.GetKey(KeyCode.Mouse0);
-        if (isBigAttacking && attackCountdown > 45)
+        if (isBigAttacking && attackCountdown > 46)
         {
             animator.SetTrigger("BigWeaponAttack");
             attackCountdown = 0;

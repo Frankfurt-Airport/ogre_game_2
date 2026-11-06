@@ -14,6 +14,11 @@ public class PlayerMovement2 : MonoBehaviour
     private Animator animator;
     private float yCord;
     private int dodgeTimer = 0;
+    private float targetPosition;
+    private float defaultPosition;
+    public float cameraSphereRadius = 0.2f;
+    public float cameraCollisionOffset = 0.2f;
+    public float minimumCollisionOffset = 0.2f;
     [SerializeField] private Transform PlayerCamera;
     [SerializeField] private Rigidbody PlayerBody;
     [SerializeField] private GameObject JumpTarget;
@@ -91,4 +96,13 @@ public class PlayerMovement2 : MonoBehaviour
         PlayerCamera.transform.localRotation = Quaternion.Euler(xRot, 0f, 0f);
 
     }
+
+    /*
+    private void HandleCameraCollisions(float delta)
+    {
+        targetPosition = defaultPosition;
+        RaycastHit hit;
+        Vector3 direction = cameraTransform
+    }
+    */
 }
