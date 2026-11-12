@@ -105,6 +105,19 @@ namespace OgreGame
                 }
             }
         }
+
+        public void ClickAttackTest(float delta)
+        {
+            if (animatorHandler.anim.GetBool("IsInteracting"))
+            {
+                return;
+            }
+            if (inputHandler.clickTestFlag)
+            {
+                animatorHandler.PlayTargetAnimation("Sword And Shield Slash",true);
+                moveDirection.y = 0;
+            }
+        }
         #endregion
 
         public void Update()
@@ -114,6 +127,7 @@ namespace OgreGame
 
             HandleMovement(delta);
             HandleRollingAndSprinting(delta);
+            ClickAttackTest(delta);
         }
 
     }

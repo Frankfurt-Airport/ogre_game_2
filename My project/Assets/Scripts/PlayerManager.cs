@@ -19,6 +19,7 @@ namespace OgreGame
         {
             inputHandler.IsInteracting = anim.GetBool("IsInteracting");
             inputHandler.rollFlag = false;
+            inputHandler.clickTestFlag = false;
         }
     }
 }

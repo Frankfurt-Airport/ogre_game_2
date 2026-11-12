@@ -1,52 +1,48 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Scripting.APIUpdating;
 
-public class PlayerCombat : MonoBehaviour
+namespace OgreGame
 {
-
-    private Animator animator;
-    private bool isBigAttacking;
-    private int attackCountdown = 0;
-    [SerializeField] private float BigDamageAfterTime;
-    [SerializeField] private int Damage;
-    [SerializeField] private AttackArea _attackArea;
-
-
-    private IEnumerable Hit()
+    public class PlayerCombat : MonoBehaviour
     {
-        yield return new WaitForSeconds(BigDamageAfterTime);
-        foreach(var attackAreaDamageable in _attackArea.Damageables)
+
+        private Animator animator;
+        AnimatorHandler animatorHandler;
+        PlayerControls inputActions;
+        private bool isBigAttacking;
+        private int attackCountdown = 0;
+        [SerializeField] private float BigDamageAfterTime;
+        [SerializeField] private int Damage;
+        [SerializeField] private AttackArea _attackArea;
+
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
         {
-            attackAreaDamageable.Damage(Damage);
+            animator = GetComponent<Animator>();
+            animatorHandler = GetComponent<AnimatorHandler>();
         }
-    }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        animator = GetComponent<Animator>();
-    }
-
-    public void OnAttack()
-    {
-        isBigAttacking = Input.GetKey(KeyCode.Mouse0);
-        if (isBigAttacking && attackCountdown > 46)
+        public void OnAttack()
         {
-            animator.SetTrigger("BigWeaponAttack");
-            attackCountdown = 0;
+            isBigAttacking = Input.GetKey(KeyCode.Mouse0);
+            if (isBigAttacking && attackCountdown > 46)
+            {
+                animatorHandler.PlayTargetAnimation("Sword And Shield Slash",true);
+                attackCountdown = 0;
+            }
         }
-        StartCoroutine("Hit");
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        // attack countdown fixes a bug where the animation was being played twice for every click.
-        // animation length is 45 frames so the trigger will only be set if the animation hasn't
-        // been played for 46+ frames
-        attackCountdown += 1;
-        OnAttack();
-        
+        // Update is called once per frame
+        void Update()
+        {
+            // attack countdown fixes a bug where the animation was being played twice for every click.
+            // animation length is 45 frames so the trigger will only be set if the animation hasn't
+            // been played for 46+ frames
+            attackCountdown += 1;
+            OnAttack();
+
+        }
     }
 }

@@ -15,6 +15,9 @@ namespace OgreGame
         public bool IsInteracting;
         public float rollInputTimer;
 
+        public bool clickTestFlag;
+        public bool clickInput;
+
 
         PlayerControls inputActions;
         CameraHandler cameraHandler;
@@ -58,6 +61,7 @@ namespace OgreGame
         {
             MoveInput(delta);
             HandleRollInput(delta);
+            HandleTestClick(delta);
         }
 
         private void MoveInput(float delta)
@@ -76,6 +80,15 @@ namespace OgreGame
             if (rollInput)
             {
                 rollFlag = true;
+            }
+        }
+
+        private void HandleTestClick(float delta)
+        {
+            clickInput = inputActions.PlayerActions.SimpleAttack.triggered;
+            if (clickInput)
+            {
+                clickTestFlag = true;
             }
         }
     }
