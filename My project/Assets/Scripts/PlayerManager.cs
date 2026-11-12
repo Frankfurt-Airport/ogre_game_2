@@ -1,0 +1,25 @@
+using OgreGame;
+using UnityEngine;
+
+namespace OgreGame
+{
+    public class PlayerManager : MonoBehaviour
+    {
+        InputHandler inputHandler;
+        Animator anim;
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
+        {
+            inputHandler = GetComponent<InputHandler>();
+            anim = GetComponent<Animator>();
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+            inputHandler.IsInteracting = anim.GetBool("IsInteracting");
+            inputHandler.rollFlag = false;
+        }
+    }
+}
+

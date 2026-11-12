@@ -10,13 +10,19 @@ namespace OgreGame
         public float mouseX;
         public float mouseY;
 
+        public bool rollInput;
+        public bool rollFlag;
+        public bool IsInteracting;
+        public float rollInputTimer;
+
+
         PlayerControls inputActions;
         CameraHandler cameraHandler;
 
         Vector2 movementInput;
         Vector2 cameraInput;
 
-        private void Awake()
+        private void Start()
         {
             cameraHandler = CameraHandler.singleton;
         }
@@ -51,6 +57,7 @@ namespace OgreGame
         public void TickInput(float delta)
         {
             MoveInput(delta);
+            HandleRollInput(delta);
         }
 
         private void MoveInput(float delta)
@@ -60,6 +67,16 @@ namespace OgreGame
             moveAmount = Mathf.Clamp01(Mathf.Abs(horizontal) + Mathf.Abs(vertical));
             mouseX = cameraInput.x;
             mouseY = cameraInput.y;
+        }
+
+        private void HandleRollInput(float delta)
+        {
+            rollInput = inputActions.PlayerActions.Roll.triggered;
+
+            if (rollInput)
+            {
+                rollFlag = true;
+            }
         }
     }
 }

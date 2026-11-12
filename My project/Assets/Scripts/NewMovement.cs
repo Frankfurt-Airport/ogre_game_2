@@ -22,6 +22,8 @@ namespace OgreGame
         [SerializeField]
         float rotationSpeed = 10;
 
+        public bool isSprinting;
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -57,12 +59,9 @@ namespace OgreGame
 
             myTransform.rotation = targetRotation;
         }
-        #endregion
 
-        public void Update()
+        public void HandleMovement(float delta)
         {
-            float delta = Time.deltaTime;
-            inputHandler.TickInput(delta);
             moveDirection = cameraObject.forward * inputHandler.vertical;
             moveDirection += cameraObject.right * inputHandler.horizontal;
             moveDirection.Normalize();
@@ -74,12 +73,47 @@ namespace OgreGame
             Vector3 projectedVelocity = Vector3.ProjectOnPlane(moveDirection, normalVector);
             rigidbody.linearVelocity = projectedVelocity;
 
-            animatorHandler.UpdateAnimatorValues(inputHandler.moveAmount, 0);
+            animatorHandler.UpdateAnimatorValues(inputHandler.moveAmount, 0, isSprinting);
 
             if (animatorHandler.canRotate)
             {
                 HandleRotation(delta);
             }
+        }
+
+        public void HandleRollingAndSprinting(float delta)
+        {
+            if (animatorHandler.anim.GetBool("IsInteracting")){
+                return;
+            }
+            if (inputHandler.rollFlag)
+            {
+                moveDirection = cameraObject.forward * inputHandler.vertical;
+                moveDirection += cameraObject.right * inputHandler.horizontal;
+
+                if(inputHandler.moveAmount > 0)
+                {
+                    animatorHandler.PlayTargetAnimation("Standing Dive Forward",true);
+                    moveDirection.y = 0;
+
+                    Quaternion rollRotation = Quaternion.LookRotation(moveDirection);
+                    myTransform.rotation = rollRotation;
+                }
+                else
+                {
+                    return;
+                }
+            }
+        }
+        #endregion
+
+        public void Update()
+        {
+            float delta = Time.deltaTime;
+            inputHandler.TickInput(delta);
+
+            HandleMovement(delta);
+            HandleRollingAndSprinting(delta);
         }
 
     }

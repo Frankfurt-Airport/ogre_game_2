@@ -573,6 +573,7 @@ MonoBehaviour:
   normalCamera: {fileID: 0}
   movementSpeed: 5
   rotationSpeed: 10
+  isSprinting: 0
 --- !u!114 &435087328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,6 +591,10 @@ MonoBehaviour:
   moveAmount: 0
   mouseX: 0
   mouseY: 0
+  rollInput: 0
+  rollFlag: 0
+  IsInteracting: 0
+  rollInputTimer: 0
 --- !u!114 &435087330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -602,6 +607,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eceb73a044c7f9d43b8a87377462ace0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OgreGame.AnimatorHandler
+  anim: {fileID: 0}
+  inputHandler: {fileID: 0}
+  newMovement: {fileID: 0}
   canRotate: 1
 --- !u!114 &435087331
 MonoBehaviour:
@@ -619,6 +627,18 @@ MonoBehaviour:
   maxHealth: 0
   currentHealth: 0
   healthBar: {fileID: 1408866977}
+--- !u!114 &435087333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435087317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 705a1bf998c284645b0f500f6e6fe310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OgreGame.PlayerManager
 --- !u!1 &464106106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1107,6 +1127,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5674075356664803920, guid: 5bf37a0727d14eb44b2a5435c908fcba, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Hips'\n\tTransform 'Spine1'\n\tTransform
+        'Neck'\n\tTransform 'LeftUpLeg'\n\tTransform 'RightLeg'\n\tTransform 'RightArm'\n\tTransform
+        'LeftHand'\n\tTransform 'Spine2'\n\tTransform 'RightShoulder'\n\tTransform
+        'Spine'\n\tand more ...\n\tFrom animation clip 'Fast Run'"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5674075356664803920, guid: 5bf37a0727d14eb44b2a5435c908fcba, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
@@ -1153,6 +1182,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5674075356657402348, guid: 5bf37a0727d14eb44b2a5435c908fcba, type: 3}
       insertIndex: -1
       addedObject: {fileID: 435087331}
+    - targetCorrespondingSourceObject: {fileID: 5674075356657402348, guid: 5bf37a0727d14eb44b2a5435c908fcba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 435087333}
   m_SourcePrefab: {fileID: 100100000, guid: 5bf37a0727d14eb44b2a5435c908fcba, type: 3}
 --- !u!1 &1146270286
 GameObject:

@@ -6,19 +6,23 @@ namespace OgreGame
     public class AnimatorHandler : MonoBehaviour
     {
 
-        private Animator anim;
+        public Animator anim;
+        public InputHandler inputHandler;
+        public NewMovement newMovement;
         int vertical;
         int horizontal;
         public bool canRotate;
         public void Initialize()
         {
             anim = GetComponent<Animator>();
+            inputHandler = GetComponent<InputHandler>();
+            newMovement = GetComponent<NewMovement>();
             vertical = Animator.StringToHash("Vertical");
             horizontal = Animator.StringToHash("Horizontal");
 
         }
 
-        public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement)
+        public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement, bool isSprinting)
         {
             #region Vertical
             float v = 0;
@@ -67,10 +71,23 @@ namespace OgreGame
             }
             #endregion
 
+            if (isSprinting)
+            {
+                v = 2;
+                h = horizontalMovement;
+            }
+
             anim.SetFloat(horizontal, h, 0.1f, Time.deltaTime);
             anim.SetFloat(vertical, v, 0.1f, Time.deltaTime);
             
 
+        }
+
+        public void PlayTargetAnimation(string targetAnim, bool IsInteracting)
+        {
+            anim.applyRootMotion = IsInteracting;
+            anim.SetBool("IsInteracting", IsInteracting);
+            anim.CrossFade(targetAnim, 0.2f);
         }
 
         public void CanRotate()
@@ -81,6 +98,21 @@ namespace OgreGame
         public void StopRotation()
         {
             canRotate = false;
+        }
+
+        private void OnAnimatorMove()
+        {
+            if(inputHandler.IsInteracting == false)
+            {
+                return;
+            }
+
+            float delta = Time.deltaTime;
+            newMovement.rigidbody.linearDamping = 0;
+            Vector3 deltaPosition = anim.deltaPosition;
+            deltaPosition.y = 0;
+            Vector3 velocity = deltaPosition / delta;
+            newMovement.rigidbody.linearVelocity = velocity;
         }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
