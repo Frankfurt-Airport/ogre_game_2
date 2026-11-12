@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Reflection;
+using UnityEngine;
 
 namespace Ilumisoft.HealthSystem
 {
@@ -31,6 +32,8 @@ namespace Ilumisoft.HealthSystem
         /// Returns true if the current amount of health is greater than zero
         /// </summary>
         public override bool IsAlive => CurrentHealth > 0.0f;
+
+        private Animator animator;
 
         private void Awake()
         {
@@ -104,6 +107,8 @@ namespace Ilumisoft.HealthSystem
                 if (CurrentHealth <= 0.0f)
                 {
                     OnHealthEmpty?.Invoke();
+                    animator.Play("death");
+                    Destroy(gameObject);
                 }
             }
         }

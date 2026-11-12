@@ -19,11 +19,16 @@ public class GoblinController : MonoBehaviour
     void Update()
     {
         float distance = Vector3.Distance(target.position, transform.position);
-        if(distance <= fieldOfView)
+        if(distance < 2)
+        {
+            animator.Play("Attack1");
+        }
+        else if(distance <= fieldOfView)
         {
             agent.SetDestination(target.position);
             animator.Play("run");
         }
+        
         if(distance > fieldOfView)
         {
             animator.Play("Idle2");
