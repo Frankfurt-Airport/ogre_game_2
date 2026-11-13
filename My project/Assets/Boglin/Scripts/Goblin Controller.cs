@@ -19,19 +19,22 @@ public class GoblinController : MonoBehaviour
     void Update()
     {
         float distance = Vector3.Distance(target.position, transform.position);
-        if(distance < 2)
+        if (!animator.GetBool("IsDead"))
         {
-            animator.Play("Attack1");
-        }
-        else if(distance <= fieldOfView)
-        {
-            agent.SetDestination(target.position);
-            animator.Play("run");
-        }
-        
-        if(distance > fieldOfView)
-        {
-            animator.Play("Idle2");
+            if (distance < 2)
+            {
+                animator.Play("Attack1");
+            }
+            else if (distance <= fieldOfView)
+            {
+                agent.SetDestination(target.position);
+                animator.Play("run");
+            }
+
+            if (distance > fieldOfView)
+            {
+                animator.Play("Idle2");
+            }
         }
     }
     // this chunk of code is to draw the enemy's field of view in the editor

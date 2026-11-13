@@ -8,6 +8,7 @@ namespace OgreGame
         public int maxHealth;
         public int currentHealth;
         public HealthBar healthBar;
+        private AnimatorHandler animatorHandler;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -15,6 +16,7 @@ namespace OgreGame
             maxHealth = SetMaxHealthFromHealthLevel();
             currentHealth = maxHealth;
             healthBar.SetMaxHealth(maxHealth);
+            animatorHandler = GetComponent<AnimatorHandler>();
         }
 
         private int SetMaxHealthFromHealthLevel()
@@ -27,6 +29,12 @@ namespace OgreGame
         {
             currentHealth = currentHealth - damage;
             healthBar.SetCurrentHealth(currentHealth);
+
+            if(currentHealth <= 0)
+            {
+                animatorHandler.PlayTargetAnimation("Death", true);
+                animatorHandler.StopRotation();
+            }
         }
 
     }

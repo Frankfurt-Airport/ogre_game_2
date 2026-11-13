@@ -15,9 +15,13 @@ namespace OgreGame
         private Vector3 cameraFollowVelocity = Vector3.zero;
 
         public static CameraHandler singleton;
-        public float lookSpeed = 0.1f;
+
+        [SerializeField] 
+        public float lookSpeed = 0.001f;
+        [SerializeField]
         public float followSpeed = 0.1f;
-        public float pivotSpeed = 0.03f;
+        [SerializeField]
+        public float pivotSpeed = 0.001f;
 
         private float targetPosition;
         private float defaultPosition;

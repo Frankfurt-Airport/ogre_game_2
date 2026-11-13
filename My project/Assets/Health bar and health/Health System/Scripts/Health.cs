@@ -110,14 +110,16 @@ namespace Ilumisoft.HealthSystem
                 if (CurrentHealth <= 0.0f)
                 {
                     OnHealthEmpty?.Invoke();
-                    animator.Play("death");
-                    ExecuteAfterTime(2.0f);
+                    animator.applyRootMotion = true;
+                    animator.SetBool("IsDead", true);
+                    
+                    StartCoroutine(ExecuteAfterTime(2.5f));
                         
                 
                 }
             }
         }
-        IEnumerable ExecuteAfterTime(float time)
+        IEnumerator ExecuteAfterTime(float time)
         {
             yield return new WaitForSeconds(time);
             Destroy(gameObject);
