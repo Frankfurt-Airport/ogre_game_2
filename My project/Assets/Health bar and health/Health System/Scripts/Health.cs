@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.Collections;
+using System.Diagnostics;
+using System.Reflection;
 using UnityEngine;
 
 namespace Ilumisoft.HealthSystem
@@ -38,6 +40,7 @@ namespace Ilumisoft.HealthSystem
         private void Awake()
         {
             SetHealth(maxHealth * initialRatio);
+            animator = GetComponent<Animator>();
         }
 
         /// <summary>
@@ -108,9 +111,17 @@ namespace Ilumisoft.HealthSystem
                 {
                     OnHealthEmpty?.Invoke();
                     animator.Play("death");
-                    Destroy(gameObject);
+                    ExecuteAfterTime(2.0f);
+                        
+                
                 }
             }
         }
+        IEnumerable ExecuteAfterTime(float time)
+        {
+            yield return new WaitForSeconds(time);
+            Destroy(gameObject);
+        }
+        
     }
 }
