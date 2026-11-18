@@ -6,6 +6,9 @@ namespace OgreGame
     public class PlayerManager : MonoBehaviour
     {
         InputHandler inputHandler;
+
+        public bool isInvulnerable;
+
         Animator anim;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -20,6 +23,7 @@ namespace OgreGame
             inputHandler.IsInteracting = anim.GetBool("IsInteracting");
             inputHandler.rollFlag = false;
             inputHandler.clickTestFlag = false;
+            isInvulnerable = anim.GetBool("isInvulnerable");
         }
     }
 }

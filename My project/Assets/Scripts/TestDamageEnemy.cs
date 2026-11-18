@@ -24,7 +24,6 @@ namespace OgreGame
 
         void Update()
         {
-
             if (inputHandler.clickTestFlag && canAttack)
             {
                 isAttacking = true;
@@ -43,6 +42,7 @@ namespace OgreGame
                 Health health = other.GetComponent<Health>();
                 if (health != null)
                 {
+                    
                     health.ApplyDamage(damage);
                     isAttacking = false;
                     clider.enabled = false;

@@ -8,6 +8,7 @@ namespace OgreGame
         Transform cameraObject;
         InputHandler inputHandler;
         Vector3 moveDirection;
+        PlayerStats playerStats;
 
         [HideInInspector]
         public Transform myTransform;
@@ -33,6 +34,7 @@ namespace OgreGame
             cameraObject = Camera.main.transform;
             myTransform = transform;
             animatorHandler.Initialize();
+            playerStats = GetComponent<PlayerStats>();
         }
 
         #region Movement
@@ -86,8 +88,9 @@ namespace OgreGame
             if (animatorHandler.anim.GetBool("IsInteracting")){
                 return;
             }
-            if (inputHandler.rollFlag)
+            if (inputHandler.rollFlag && playerStats.currentStamina > 0)
             {
+                playerStats.TakeStaminaDamage(10);
                 moveDirection = cameraObject.forward * inputHandler.vertical;
                 moveDirection += cameraObject.right * inputHandler.horizontal;
 
@@ -112,8 +115,9 @@ namespace OgreGame
             {
                 return;
             }
-            if (inputHandler.clickTestFlag)
+            if (inputHandler.clickTestFlag && playerStats.currentStamina > 0)
             {
+                playerStats.TakeStaminaDamage(15);
                 animatorHandler.PlayTargetAnimation("Sword And Shield Slash",true);
                 moveDirection.y = 0;
             }
