@@ -706,7 +706,7 @@ MonoBehaviour:
   animatorHandler: {fileID: 0}
   rigidbody: {fileID: 0}
   normalCamera: {fileID: 0}
-  movementSpeed: 5
+  movementSpeed: 3
   rotationSpeed: 10
   isSprinting: 0
 --- !u!114 &286138059
@@ -730,6 +730,8 @@ MonoBehaviour:
   rollFlag: 0
   IsInteracting: 0
   rollInputTimer: 0
+  sprintInput: 0
+  sprintFlag: 0
   clickTestFlag: 0
   clickInput: 0
 --- !u!114 &286138060
@@ -2653,7 +2655,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeUI
   canvasGroup: {fileID: 1666047178}
-  fadeDuration: 0.5
   player: {fileID: 286138054}
 --- !u!225 &1666047178
 CanvasGroup:

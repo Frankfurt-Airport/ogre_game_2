@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 namespace OgreGame
 {
@@ -19,7 +20,8 @@ namespace OgreGame
         public GameObject normalCamera;
 
         [SerializeField]
-        float movementSpeed = 5;
+        private float movementSpeed = 5;
+        private float baseMovementSpeed;
         [SerializeField]
         float rotationSpeed = 10;
 
@@ -35,6 +37,8 @@ namespace OgreGame
             myTransform = transform;
             animatorHandler.Initialize();
             playerStats = GetComponent<PlayerStats>();
+
+            baseMovementSpeed = movementSpeed;
         }
 
         #region Movement
@@ -109,6 +113,24 @@ namespace OgreGame
             }
         }
 
+        public void HandleSprinting(float delta)
+        {
+            if (animatorHandler.anim.GetBool("IsInteracting"))
+            {
+                return;
+            }
+            if(inputHandler.sprintFlag && playerStats.currentStamina > 0)
+            {
+                StartCoroutine(Sprint());
+                inputHandler.sprintFlag = false;
+            }
+            else
+            {
+                StopAllCoroutines();
+                movementSpeed = baseMovementSpeed;
+            }
+        }
+
         public void ClickAttackTest(float delta)
         {
             if (animatorHandler.anim.GetBool("IsInteracting"))
@@ -132,7 +154,16 @@ namespace OgreGame
             HandleMovement(delta);
             HandleRollingAndSprinting(delta);
             ClickAttackTest(delta);
+            HandleSprinting(delta);
         }
 
+        
+        IEnumerator Sprint()
+        {
+            movementSpeed = 3 * baseMovementSpeed;
+            yield return new WaitForSeconds(1/60);
+            playerStats.TakeStaminaDamage(playerStats.maxStamina/(7*60));
+        }
+        
     }
 }

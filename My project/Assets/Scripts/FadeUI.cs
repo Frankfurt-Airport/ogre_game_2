@@ -8,8 +8,6 @@ public class FadeUI : MonoBehaviour
     [SerializeField]
     private CanvasGroup canvasGroup;
     [SerializeField]
-    private float fadeDuration = 0.5f;
-    [SerializeField]
     Object player;
     PlayerStats playerStats;
     private bool animationPlaying;

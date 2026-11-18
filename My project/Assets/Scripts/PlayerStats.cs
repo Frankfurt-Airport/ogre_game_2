@@ -20,7 +20,6 @@ namespace OgreGame
         private AnimatorHandler animatorHandler;
         PlayerManager playerManager;
         private bool coroutineRunning = false;
-        private bool canRegenerate = false;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -73,7 +72,7 @@ namespace OgreGame
             }
         }
 
-        public void TakeStaminaDamage(int damage)
+        public void TakeStaminaDamage(float damage)
         {
             if (currentStamina - damage > 0)
             {
