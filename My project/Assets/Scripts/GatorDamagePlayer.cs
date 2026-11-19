@@ -7,6 +7,7 @@ namespace OgreGame
         [SerializeField]
         private int damage;
         private Animator anim;
+        
 
         void Start()
         {
@@ -16,7 +17,7 @@ namespace OgreGame
         private void OnTriggerEnter(Collider other)
         {
             PlayerStats playerStats = other.GetComponent<PlayerStats>();
-            if (playerStats != null)
+            if (playerStats != null && anim.GetBool("IsAttacking"))
             {
                 playerStats.TakeDamage(damage);
             }

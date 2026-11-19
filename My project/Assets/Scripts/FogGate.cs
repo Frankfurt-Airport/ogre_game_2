@@ -8,10 +8,13 @@ namespace OgreGame
 
         Transform playerTransform;
         [SerializeField]
-        CanvasGroup canvasGroup;
+        CanvasGroup canvasGroup1;
         [SerializeField]
         float maxDistanceAway;
         public bool activated;
+
+        [SerializeField]
+        CanvasGroup canvasGroup2;
 
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,7 +30,7 @@ namespace OgreGame
             float distance = Vector3.Distance(playerTransform.position, transform.position);
             if (distance <= maxDistanceAway && !activated)
             {
-                canvasGroup.alpha = 1;
+                canvasGroup1.alpha = 1;
                 bool pressedE = Input.GetKey(KeyCode.E);
                 if (pressedE)
                 {
@@ -36,7 +39,11 @@ namespace OgreGame
             }
             else
             {
-                canvasGroup.alpha = 0;
+                canvasGroup1.alpha = 0;
+            }
+            if (activated)
+            {
+                canvasGroup2.alpha = 1;
             }
         }
         void OnDrawGizmosSelected()

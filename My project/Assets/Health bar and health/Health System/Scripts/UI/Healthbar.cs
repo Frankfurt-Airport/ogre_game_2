@@ -26,13 +26,16 @@ namespace Ilumisoft.HealthSystem.UI
 
         float currentValue;
 
+        /*
         protected virtual void Reset()
         {
+
             if (Health == null)
             {
                 Health = GetComponentInParent<HealthComponent>();
             }
         }
+        */
 
         private void Start()
         {

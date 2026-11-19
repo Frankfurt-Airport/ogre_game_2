@@ -39,6 +39,7 @@ namespace OgreGame
             playerStats = GetComponent<PlayerStats>();
 
             baseMovementSpeed = movementSpeed;
+
         }
 
         #region Movement

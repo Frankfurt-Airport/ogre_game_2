@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
+using Ilumisoft.HealthSystem;
 
 namespace OgreGame
 {
@@ -13,8 +14,20 @@ namespace OgreGame
         float maxAttackDistance = 0;
         private Animator animator;
         NavMeshAgent navMeshAgent;
+
+        [SerializeField]
+        Health health;
+
+        [SerializeField]
+        public HealthBar healthBar;
+
+        CapsuleCollider clider;
+
+        bool playerInRange;
+
        
 
+        
 
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,7 +37,26 @@ namespace OgreGame
             animator = GetComponentInParent<Animator>();
             navMeshAgent = GetComponentInParent<NavMeshAgent>();
             animator.applyRootMotion = false;
+            clider = GetComponent<CapsuleCollider>();
+            playerInRange = false;
         }
+
+
+        void OnTriggerStay(Collider other)
+        {
+            if(other.tag == "Player")
+            {
+                playerInRange = true;
+            }
+        }
+        void OnTriggerExit(Collider other)
+        {
+            if (other.tag == "Player")
+            {
+                playerInRange = false;
+            }
+        }
+
 
         // Update is called once per frame
         void Update()
@@ -32,7 +64,7 @@ namespace OgreGame
             if (fogGate.activated && !animator.GetBool("IsDead"))
             {
                 float distanceToPlayer = Vector3.Distance(targetTransform.position, transform.position);
-                if(distanceToPlayer <= maxAttackDistance)
+                if(playerInRange)
                 {
                     /* need to figure out how to not play animations while animation is already playing
                     float animationChooser = Random.value * 10;
@@ -53,6 +85,8 @@ namespace OgreGame
                     animator.Play("Walk");
                 }
             }
+
+            healthBar.SetCurrentHealth(health.CurrentHealth);
         }
 
         void OnDrawGizmosSelected()
