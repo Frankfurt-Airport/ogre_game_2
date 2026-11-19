@@ -9,6 +9,7 @@ namespace OgreGame
         public Animator anim;
         public InputHandler inputHandler;
         public NewMovement newMovement;
+        PlayerStats playerStats;
         int vertical;
         int horizontal;
         public bool canRotate;
@@ -17,6 +18,7 @@ namespace OgreGame
             anim = GetComponent<Animator>();
             inputHandler = GetComponent<InputHandler>();
             newMovement = GetComponent<NewMovement>();
+            playerStats = GetComponent<PlayerStats>();
             vertical = Animator.StringToHash("Vertical");
             horizontal = Animator.StringToHash("Horizontal");
 
@@ -120,6 +122,15 @@ namespace OgreGame
             AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(layerIndex);
 
             return stateInfo.IsName(stateName) && stateInfo.normalizedTime < 1.0f;
+        }
+
+        public void EnableIsInvulnerable()
+        {
+            anim.SetBool("isInvulnerable", true);
+        }
+        public void DisableIsInvulnerable()
+        {
+            anim.SetBool("isInvulnerable", false);
         }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created

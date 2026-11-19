@@ -15,6 +15,9 @@ namespace OgreGame
         public bool IsInteracting;
         public float rollInputTimer;
 
+        public bool sprintInput;
+        public bool sprintFlag;
+
         public bool clickTestFlag;
         public bool clickInput;
 
@@ -62,6 +65,7 @@ namespace OgreGame
             MoveInput(delta);
             HandleRollInput(delta);
             HandleTestClick(delta);
+            HandleSprintInput(delta);
         }
 
         private void MoveInput(float delta)
@@ -89,6 +93,16 @@ namespace OgreGame
             if (clickInput)
             {
                 clickTestFlag = true;
+            }
+        }
+
+        private void HandleSprintInput(float delta)
+        {
+            sprintInput = inputActions.PlayerActions.Sprint.triggered;
+
+            if (sprintInput)
+            {
+                sprintFlag = true;
             }
         }
     }

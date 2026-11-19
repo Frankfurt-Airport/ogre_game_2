@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 namespace OgreGame
 {
@@ -8,6 +9,7 @@ namespace OgreGame
         Transform cameraObject;
         InputHandler inputHandler;
         Vector3 moveDirection;
+        PlayerStats playerStats;
 
         [HideInInspector]
         public Transform myTransform;
@@ -18,7 +20,8 @@ namespace OgreGame
         public GameObject normalCamera;
 
         [SerializeField]
-        float movementSpeed = 5;
+        private float movementSpeed = 5;
+        private float baseMovementSpeed;
         [SerializeField]
         float rotationSpeed = 10;
 
@@ -33,6 +36,9 @@ namespace OgreGame
             cameraObject = Camera.main.transform;
             myTransform = transform;
             animatorHandler.Initialize();
+            playerStats = GetComponent<PlayerStats>();
+
+            baseMovementSpeed = movementSpeed;
         }
 
         #region Movement
@@ -86,8 +92,9 @@ namespace OgreGame
             if (animatorHandler.anim.GetBool("IsInteracting")){
                 return;
             }
-            if (inputHandler.rollFlag)
+            if (inputHandler.rollFlag && playerStats.currentStamina > 0)
             {
+                playerStats.TakeStaminaDamage(10);
                 moveDirection = cameraObject.forward * inputHandler.vertical;
                 moveDirection += cameraObject.right * inputHandler.horizontal;
 
@@ -106,14 +113,33 @@ namespace OgreGame
             }
         }
 
+        public void HandleSprinting(float delta)
+        {
+            if (animatorHandler.anim.GetBool("IsInteracting"))
+            {
+                return;
+            }
+            if(inputHandler.sprintFlag && playerStats.currentStamina > 0)
+            {
+                StartCoroutine(Sprint());
+                inputHandler.sprintFlag = false;
+            }
+            else
+            {
+                StopAllCoroutines();
+                movementSpeed = baseMovementSpeed;
+            }
+        }
+
         public void ClickAttackTest(float delta)
         {
             if (animatorHandler.anim.GetBool("IsInteracting"))
             {
                 return;
             }
-            if (inputHandler.clickTestFlag)
+            if (inputHandler.clickTestFlag && playerStats.currentStamina > 0)
             {
+                playerStats.TakeStaminaDamage(15);
                 animatorHandler.PlayTargetAnimation("Sword And Shield Slash",true);
                 moveDirection.y = 0;
             }
@@ -128,7 +154,16 @@ namespace OgreGame
             HandleMovement(delta);
             HandleRollingAndSprinting(delta);
             ClickAttackTest(delta);
+            HandleSprinting(delta);
         }
 
+        
+        IEnumerator Sprint()
+        {
+            movementSpeed = 3 * baseMovementSpeed;
+            yield return new WaitForSeconds(1/60);
+            playerStats.TakeStaminaDamage(playerStats.maxStamina/(7*60));
+        }
+        
     }
 }
