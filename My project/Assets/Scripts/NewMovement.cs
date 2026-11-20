@@ -39,7 +39,6 @@ namespace OgreGame
             playerStats = GetComponent<PlayerStats>();
 
             baseMovementSpeed = movementSpeed;
-
         }
 
         #region Movement
@@ -78,6 +77,7 @@ namespace OgreGame
             moveDirection *= speed;
 
             Vector3 projectedVelocity = Vector3.ProjectOnPlane(moveDirection, normalVector);
+            projectedVelocity.y -= 2;
             rigidbody.linearVelocity = projectedVelocity;
 
             animatorHandler.UpdateAnimatorValues(inputHandler.moveAmount, 0, isSprinting);
@@ -114,6 +114,7 @@ namespace OgreGame
             }
         }
 
+        /*
         public void HandleSprinting(float delta)
         {
             if (animatorHandler.anim.GetBool("IsInteracting"))
@@ -129,6 +130,19 @@ namespace OgreGame
             {
                 StopAllCoroutines();
                 movementSpeed = baseMovementSpeed;
+            }
+        }
+        */
+
+        public void HandleSprinting(float delta)
+        {
+            if (animatorHandler.anim.GetBool("IsInteracting"))
+            {
+                return;
+            }
+            if(isSprinting && playerStats.currentStamina > 0)
+            {
+
             }
         }
 
@@ -155,16 +169,18 @@ namespace OgreGame
             HandleMovement(delta);
             HandleRollingAndSprinting(delta);
             ClickAttackTest(delta);
-            HandleSprinting(delta);
+            // HandleSprinting(delta);
+
+            isSprinting = Input.GetKey(KeyCode.Space);
         }
 
-        
+        /*
         IEnumerator Sprint()
         {
             movementSpeed = 3 * baseMovementSpeed;
             yield return new WaitForSeconds(1/60);
             playerStats.TakeStaminaDamage(playerStats.maxStamina/(7*60));
         }
-        
+        */
     }
 }

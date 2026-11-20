@@ -16,12 +16,19 @@ namespace OgreGame
         [SerializeField]
         CanvasGroup canvasGroup2;
 
+        [SerializeField]
+        ParticleSystem part;
+
+        BoxCollider clider;
+
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             playerTransform = PlayerTracker.instance.player.transform;
             activated = false;
+            part = GetComponentInChildren<ParticleSystem>();
+            clider = GetComponent<BoxCollider>();
         }
 
         // Update is called once per frame
@@ -35,6 +42,8 @@ namespace OgreGame
                 if (pressedE)
                 {
                     activated = true;
+                    part.Stop();
+                    clider.enabled = false;
                 }
             }
             else

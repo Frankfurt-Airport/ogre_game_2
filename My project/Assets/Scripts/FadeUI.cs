@@ -7,6 +7,10 @@ public class FadeUI : MonoBehaviour
 {
     [SerializeField]
     private CanvasGroup canvasGroup;
+
+    [SerializeField]
+    private CanvasGroup canvasGroup2;
+
     [SerializeField]
     Object player;
     PlayerStats playerStats;
@@ -45,9 +49,14 @@ public class FadeUI : MonoBehaviour
         }
     }
 
-    IEnumerator WaitTime(float duration)
+    IEnumerator Respawn()
     {
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(10.0f);
+        canvasGroup2.alpha = 1;
+        yield return new WaitForSeconds(2.5f);
+        canvasGroup.alpha = 0;
+        canvasGroup2.alpha = 0;
+        animationPlaying = false;
     }
 
 
@@ -68,7 +77,7 @@ public class FadeUI : MonoBehaviour
         {
             animationPlaying = true;
             FadeIn();
-            WaitTime(3.0f);
+            StartCoroutine(Respawn());
             //FadeOut();
 
         }
