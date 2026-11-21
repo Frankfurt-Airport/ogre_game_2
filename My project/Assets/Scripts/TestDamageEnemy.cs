@@ -6,7 +6,8 @@ namespace OgreGame
 {
     public class TestDamageEnemy : MonoBehaviour
     {
-        private float damage = 30;
+        [SerializeField]
+        public float damage = 30;
         private BoxCollider clider;
         InputHandler inputHandler;
         private bool isAttacking;

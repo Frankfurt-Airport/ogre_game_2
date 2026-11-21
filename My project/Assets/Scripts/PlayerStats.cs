@@ -21,6 +21,9 @@ namespace OgreGame
         PlayerManager playerManager;
         private bool coroutineRunning = false;
 
+        [SerializeField]
+        private Checkpoint checkpoint;
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -34,6 +37,7 @@ namespace OgreGame
             maxStamina = SetMaxStaminaFromStaminaLevel();
             currentStamina = maxStamina;
             staminaBar.SetMaxStamina(maxStamina);
+
 
 
         }
@@ -69,6 +73,40 @@ namespace OgreGame
             {
                 animatorHandler.PlayTargetAnimation("Death", true);
                 animatorHandler.StopRotation();
+                StartCoroutine(AfterDeath());
+            }
+        }
+
+        IEnumerator AfterDeath()
+        {
+            yield return new WaitForSeconds(10.0f);
+            checkpoint.ReturnToCheckpoint();
+            currentHealth = maxHealth;
+            healthBar.SetCurrentHealth(currentHealth);
+            animatorHandler.PlayTargetAnimation("Movement", false);
+            animatorHandler.CanRotate();
+            StopCoroutine(AfterDeath());
+        }
+
+        public void Heal(int amount)
+        {
+            StartCoroutine(HealAfterTime(amount, 1.0f));
+        }
+
+        IEnumerator HealAfterTime(int amount, float time)
+        {
+            yield return new WaitForSeconds(time);
+            if (currentHealth + amount <= maxHealth)
+            {
+                currentHealth = currentHealth + amount;
+                healthBar.SetCurrentHealth(currentHealth);
+                yield break;
+            }
+            if (currentHealth + amount > maxHealth)
+            {
+                currentHealth = maxHealth;
+                healthBar.SetCurrentHealth(currentHealth);
+                yield break;
             }
         }
 

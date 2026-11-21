@@ -6,15 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Main Menu.unity
+    guid: bbf1ed0f14cd2114da72dad5ff97bcb2
+  - enabled: 1
     path: Assets/Scenes/Swamp.unity
     guid: 0206689f1d6e1f94dbb564c5e34c8ade
   - enabled: 1
-    path: Assets/Scenes/HOgreTestMap.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
     path: Assets/Scenes/castle and town wallce.unity
     guid: 2c105aadf33cd204d8c09b660acdf0c8
+  - enabled: 1
+    path: Assets/Scenes/HOgreTestMap.unity
+    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 15f5174fd916f1c4293dbf5cb1f249a7, type: 2}
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: bd8e14c8a3690a649a847dd1e206fc00, type: 3}
   m_UseUCBPForAssetBundles: 0

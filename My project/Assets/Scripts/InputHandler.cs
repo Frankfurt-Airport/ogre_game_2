@@ -21,6 +21,9 @@ namespace OgreGame
         public bool clickTestFlag;
         public bool clickInput;
 
+        public bool healInput;
+        public bool healFlag;
+
 
         PlayerControls inputActions;
         CameraHandler cameraHandler;
@@ -66,6 +69,7 @@ namespace OgreGame
             HandleRollInput(delta);
             HandleTestClick(delta);
             HandleSprintInput(delta);
+            HandleHealInput(delta);
         }
 
         private void MoveInput(float delta)
@@ -103,6 +107,20 @@ namespace OgreGame
             if (sprintInput)
             {
                 sprintFlag = true;
+            }
+        }
+
+        private void HandleHealInput(float delta)
+        {
+            healInput = inputActions.PlayerActions.Heal.triggered;
+
+            if (healInput)
+            {
+                healFlag = true;
+            }
+            else
+            {
+                healFlag = false;
             }
         }
     }

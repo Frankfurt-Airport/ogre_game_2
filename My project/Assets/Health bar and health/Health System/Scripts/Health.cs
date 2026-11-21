@@ -35,12 +35,13 @@ namespace Ilumisoft.HealthSystem
         /// </summary>
         public override bool IsAlive => CurrentHealth > 0.0f;
 
+        [SerializeField]
         private Animator animator;
 
         private void Awake()
         {
             SetHealth(maxHealth * initialRatio);
-            animator = GetComponent<Animator>();
+            // animator = GetComponent<Animator>();
         }
 
         /// <summary>
@@ -112,8 +113,17 @@ namespace Ilumisoft.HealthSystem
                     OnHealthEmpty?.Invoke();
                     animator.applyRootMotion = true;
                     animator.SetBool("IsDead", true);
-                    
-                    StartCoroutine(ExecuteAfterTime(2.5f));
+
+                    float deathDuration;
+                    if (maxHealth < 600)
+                    {
+                        deathDuration = 2.5f;
+                    }
+                    else
+                    {
+                        deathDuration = 7.5f;
+                    }
+                    StartCoroutine(ExecuteAfterTime(deathDuration));
                         
                 
                 }
