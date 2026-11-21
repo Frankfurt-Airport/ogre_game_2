@@ -1,5 +1,7 @@
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
+using System.Collections;
+using System.Net.NetworkInformation;
 
 namespace OgreGame
 {
@@ -21,6 +23,13 @@ namespace OgreGame
 
         BoxCollider clider;
 
+        bool coroutineRunning;
+
+        bool otherCoroutineRunning;
+
+        [SerializeField]
+        PlayerStats playerStats;
+
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -29,6 +38,8 @@ namespace OgreGame
             activated = false;
             part = GetComponentInChildren<ParticleSystem>();
             clider = GetComponent<BoxCollider>();
+            coroutineRunning = false;
+            otherCoroutineRunning = false;
         }
 
         // Update is called once per frame
@@ -44,16 +55,40 @@ namespace OgreGame
                     activated = true;
                     part.Stop();
                     clider.enabled = false;
+                    if (!coroutineRunning)
+                    {
+                        StartCoroutine(BossActive2());
+                    }
                 }
             }
             else
             {
                 canvasGroup1.alpha = 0;
             }
-            if (activated)
+            if (playerStats.currentHealth <= 0 & !otherCoroutineRunning)
             {
-                canvasGroup2.alpha = 1;
+                StartCoroutine(BossInactive());
             }
+        }
+
+        IEnumerator BossActive2()
+        {
+            coroutineRunning = true;
+            yield return new WaitForSeconds(5.0f);
+            canvasGroup2.alpha = 1;
+            otherCoroutineRunning = false;
+
+        }
+
+        IEnumerator BossInactive()
+        {
+            coroutineRunning = false;
+            otherCoroutineRunning = true;
+            yield return new WaitForSeconds(10.0f);
+            canvasGroup2.alpha = 0;
+            part.Play();
+            clider.enabled = true;
+            activated = false;
         }
         void OnDrawGizmosSelected()
         {

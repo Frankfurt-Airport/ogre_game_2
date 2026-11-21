@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
 using Ilumisoft.HealthSystem;
+using System.Collections;
 
 namespace OgreGame
 {
@@ -25,6 +26,20 @@ namespace OgreGame
 
         bool playerInRange;
 
+        bool coroutineRunning;
+
+        bool startMovingBoss;
+
+        [SerializeField]
+        PlayerStats playerStats;
+
+        Vector3 defaultPosition;
+
+        [SerializeField]
+        Transform bigBossGator;
+
+        bool otherCoroutineRunning;
+
        
 
         
@@ -39,6 +54,10 @@ namespace OgreGame
             animator.applyRootMotion = false;
             clider = GetComponent<CapsuleCollider>();
             playerInRange = false;
+            coroutineRunning = false;
+            startMovingBoss = false;
+            defaultPosition = transform.position;
+            otherCoroutineRunning = false;
         }
 
 
@@ -61,10 +80,14 @@ namespace OgreGame
         // Update is called once per frame
         void Update()
         {
-            if (fogGate.activated && !animator.GetBool("IsDead"))
+            if (fogGate.activated && !animator.GetBool("IsDead") && !coroutineRunning)
+            {
+                StartCoroutine(BossActive());
+            }
+            if(fogGate.activated && !animator.GetBool("IsDead") && startMovingBoss)
             {
                 float distanceToPlayer = Vector3.Distance(targetTransform.position, transform.position);
-                if(playerInRange)
+                if (playerInRange)
                 {
                     /* need to figure out how to not play animations while animation is already playing
                     float animationChooser = Random.value * 10;
@@ -85,8 +108,32 @@ namespace OgreGame
                     animator.Play("Walk");
                 }
             }
+            if(playerStats.currentHealth <= 0 && !otherCoroutineRunning)
+            {
+                StartCoroutine(BossInactive());
+            }
 
             healthBar.SetCurrentHealth(health.CurrentHealth);
+        }
+
+        IEnumerator BossActive()
+        {
+            coroutineRunning = true;
+            yield return new WaitForSeconds(5.0f);
+            startMovingBoss = true;
+            otherCoroutineRunning = false;
+            
+        }
+
+        IEnumerator BossInactive()
+        {
+            yield return new WaitForSeconds(10.0f);
+            otherCoroutineRunning = true;
+            startMovingBoss = false;
+            bigBossGator.position = new Vector3(defaultPosition.x, 1, defaultPosition.z);
+            navMeshAgent.SetDestination(bigBossGator.position);
+            coroutineRunning = false;
+            animator.Play("Idle");
         }
 
         void OnDrawGizmosSelected()

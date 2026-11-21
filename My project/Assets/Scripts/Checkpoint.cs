@@ -24,6 +24,9 @@ namespace OgreGame
 
         bool pressedE;
 
+        [SerializeField]
+        public FogGate fogGate;
+
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
