@@ -133,6 +133,15 @@ namespace OgreGame
             anim.SetBool("isInvulnerable", false);
         }
 
+        public void EnableIsAttacking()
+        {
+            anim.SetBool("IsAttacking", true);
+        }
+        public void DisableIsAttacking()
+        {
+            anim.SetBool("IsAttacking", false);
+        }
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {

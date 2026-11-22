@@ -43,5 +43,14 @@ public class KnightController : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, fieldOfView);
     }
+
+    public void EnableIsAttacking()
+    {
+        animator.SetBool("IsAttacking", true);
+    }
+    public void DisableIsAttacking()
+    {
+        animator.SetBool("IsAttacking", false);
+    }
 }
 

@@ -1,5 +1,6 @@
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using System.Collections;
 namespace OgreGame
 {
     public class Checkpoint : MonoBehaviour
@@ -48,6 +49,10 @@ namespace OgreGame
                 {
                     activated = true;
                     SetLastCheckpoint(playerTransform.position);
+                    playerStats.animatorHandler.PlayTargetAnimation("Sit", true);
+                    playerStats.animatorHandler.StopRotation();
+                    StartCoroutine(GetUp());
+
                 }
             }
             else
@@ -77,6 +82,14 @@ namespace OgreGame
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, maxDistanceAway);
+        }
+
+        IEnumerator GetUp()
+        {
+            yield return new WaitForSeconds(3.0f);
+            playerStats.animatorHandler.PlayTargetAnimation("Movement", false);
+            playerStats.animatorHandler.CanRotate();
+            StopAllCoroutines();
         }
     }
 }

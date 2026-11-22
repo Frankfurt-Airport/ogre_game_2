@@ -17,7 +17,7 @@ namespace OgreGame
 
         public HealthBar healthBar;
         public StaminaBar staminaBar;
-        private AnimatorHandler animatorHandler;
+        public AnimatorHandler animatorHandler;
         PlayerManager playerManager;
         private bool coroutineRunning = false;
 

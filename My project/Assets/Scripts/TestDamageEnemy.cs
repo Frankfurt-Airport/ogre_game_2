@@ -13,18 +13,21 @@ namespace OgreGame
         private bool isAttacking;
         private bool canAttack;
         private AnimatorHandler animatorHandler;
+        private Animator anim;
 
         void Start()
         {
             clider = GetComponent<BoxCollider>();
             inputHandler = GetComponentInParent<InputHandler>();
             animatorHandler = GetComponentInParent<AnimatorHandler>();
+            anim = GetComponentInParent<Animator>();
             canAttack = true;
 
         }
-
+        
         void Update()
         {
+            /*
             if (inputHandler.clickTestFlag && canAttack)
             {
                 isAttacking = true;
@@ -35,7 +38,18 @@ namespace OgreGame
                 StartCoroutine(ExecuteAfterTime2(1.6f));
                 
             }
+            */
+
+            if (anim.GetBool("IsAttacking"))
+            {
+                clider.enabled = true;
+            }
+            else
+            {
+                clider.enabled = false;
+            }
         }
+        /*
         private void OnTriggerEnter(Collider other)
         {
             if (isAttacking)
@@ -66,5 +80,27 @@ namespace OgreGame
             canAttack = true;
 
         }
+        */
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (anim.GetBool("IsAttacking"))
+            {
+                Health health = other.GetComponent<Health>();
+                if (health != null)
+                {
+
+                    health.ApplyDamage(damage);
+                }
+            }
+        }
+
+        /*
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireCube(transform.position, Vector3.one);
+        }
+        */
     }
 }
