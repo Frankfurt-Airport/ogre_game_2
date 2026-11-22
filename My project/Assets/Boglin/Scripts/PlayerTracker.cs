@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerTracker : MonoBehaviour
 {
     #region Singleton
-
+    
     public static PlayerTracker instance;
 
     void Awake()
@@ -12,6 +12,6 @@ public class PlayerTracker : MonoBehaviour
     }
 
     #endregion
-
     public GameObject player;
-}
+} 
+
