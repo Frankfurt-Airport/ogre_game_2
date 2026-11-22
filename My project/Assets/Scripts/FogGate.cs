@@ -54,7 +54,7 @@ namespace OgreGame
                 {
                     activated = true;
                     part.Stop();
-                    clider.enabled = false;
+                    
                     if (!coroutineRunning)
                     {
                         StartCoroutine(BossActive2());
@@ -75,6 +75,7 @@ namespace OgreGame
         {
             coroutineRunning = true;
             yield return new WaitForSeconds(5.0f);
+            clider.enabled = false;
             canvasGroup2.alpha = 1;
             otherCoroutineRunning = false;
 

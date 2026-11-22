@@ -22,7 +22,8 @@ namespace OgreGame
         [SerializeField]
         public HealthBar healthBar;
 
-        CapsuleCollider clider;
+        [SerializeField]
+        CapsuleCollider attackCollider;
 
         bool playerInRange;
 
@@ -40,6 +41,8 @@ namespace OgreGame
 
         bool otherCoroutineRunning;
 
+        bool bossAttacking;
+
 
 
 
@@ -52,12 +55,12 @@ namespace OgreGame
             animator = GetComponentInParent<Animator>();
             navMeshAgent = GetComponentInParent<NavMeshAgent>();
             animator.applyRootMotion = false;
-            clider = GetComponent<CapsuleCollider>();
             playerInRange = false;
             coroutineRunning = false;
             startMovingBoss = false;
             defaultPosition = transform.position;
             otherCoroutineRunning = false;
+            bossAttacking = false;
         }
 
 
@@ -100,12 +103,15 @@ namespace OgreGame
                         animator.Play("Attack2");
                     }
                     */
-                    animator.Play("Attack1");
+                    StartCoroutine(BossAttacking());
                 }
                 else
                 {
-                    navMeshAgent.SetDestination(targetTransform.position);
-                    animator.Play("Walk");
+                    if (!bossAttacking)
+                    {
+                        navMeshAgent.SetDestination(targetTransform.position);
+                        animator.Play("WalkingF2");
+                    }
                 }
             }
             if (playerStats.currentHealth <= 0 && !otherCoroutineRunning)
@@ -114,6 +120,14 @@ namespace OgreGame
             }
 
             healthBar.SetCurrentHealth(health.CurrentHealth);
+        }
+
+        IEnumerator BossAttacking()
+        {
+            bossAttacking = true;
+            animator.Play("Attack1");
+            yield return new WaitForSeconds(2.867f);
+            bossAttacking = false;
         }
 
         IEnumerator BossActive()
@@ -130,10 +144,10 @@ namespace OgreGame
             yield return new WaitForSeconds(10.0f);
             otherCoroutineRunning = true;
             startMovingBoss = false;
-            kingTransform.position = new Vector3(defaultPosition.x, 1, defaultPosition.z);
+            kingTransform.position = new Vector3(defaultPosition.x, 0, defaultPosition.z);
             navMeshAgent.SetDestination(kingTransform.position);
             coroutineRunning = false;
-            animator.Play("Idle");
+            animator.Play("Idle2");
         }
 
         void OnDrawGizmosSelected()
