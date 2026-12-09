@@ -11,7 +11,6 @@ namespace OgreGame
         private BoxCollider clider;
         InputHandler inputHandler;
         private bool isAttacking;
-        private bool canAttack;
         private AnimatorHandler animatorHandler;
         private Animator anim;
 
@@ -21,7 +20,6 @@ namespace OgreGame
             inputHandler = GetComponentInParent<InputHandler>();
             animatorHandler = GetComponentInParent<AnimatorHandler>();
             anim = GetComponentInParent<Animator>();
-            canAttack = true;
 
         }
         
