@@ -114,37 +114,6 @@ namespace OgreGame
             }
         }
 
-        /*
-        public void HandleSprinting(float delta)
-        {
-            if (animatorHandler.anim.GetBool("IsInteracting"))
-            {
-                return;
-            }
-            if(inputHandler.sprintFlag && playerStats.currentStamina > 0)
-            {
-                StartCoroutine(Sprint());
-                inputHandler.sprintFlag = false;
-            }
-            else
-            {
-                StopAllCoroutines();
-                movementSpeed = baseMovementSpeed;
-            }
-        }
-        */
-
-        public void HandleSprinting(float delta)
-        {
-            if (animatorHandler.anim.GetBool("IsInteracting"))
-            {
-                return;
-            }
-            if(isSprinting && playerStats.currentStamina > 0)
-            {
-
-            }
-        }
 
         public void ClickAttackTest(float delta)
         {
@@ -169,18 +138,8 @@ namespace OgreGame
             HandleMovement(delta);
             HandleRollingAndSprinting(delta);
             ClickAttackTest(delta);
-            // HandleSprinting(delta);
 
             isSprinting = Input.GetKey(KeyCode.Space);
         }
-
-        /*
-        IEnumerator Sprint()
-        {
-            movementSpeed = 3 * baseMovementSpeed;
-            yield return new WaitForSeconds(1/60);
-            playerStats.TakeStaminaDamage(playerStats.maxStamina/(7*60));
-        }
-        */
     }
 }

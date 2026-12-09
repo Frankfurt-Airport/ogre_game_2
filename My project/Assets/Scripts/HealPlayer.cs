@@ -1,3 +1,5 @@
+// Written by Henry Schmidt
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -38,13 +40,14 @@ namespace OgreGame
             HandleHealing(delta);
         }
 
-
         public void HandleHealing(float delta)
         {
+            // eats the input if the player is interacting or out of potions
             if (animatorHandler.anim.GetBool("IsInteracting") || count <= 0)
             {
                 return;
             }
+            // otherwise, heals player, plays drinking anim, reduces potion count by 1
             if (inputHandler.healFlag)
             {
                 animatorHandler.PlayTargetAnimation("Drinking", true);

@@ -1,3 +1,6 @@
+// Written by Henry Schmidt
+// Code sourced from https://youtu.be/iJSfBwC121c
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -42,26 +45,23 @@ namespace OgreGame
 
         }
 
-        void Update()
-        {
-            
-        }
-
         private int SetMaxHealthFromHealthLevel()
         {
+            // sets player health to 10 times their "health level"
             maxHealth = healthLevel * 10;
             return maxHealth;
         }
 
         private float SetMaxStaminaFromStaminaLevel()
         {
+            // sets player stamina to 3 times their "stamina level"
             maxStamina = staminaLevel * 3;
             return maxStamina;
         }
 
         public void TakeDamage(int damage)
         {
-
+            // does damage to player unless they're dodge rolling
             if (playerManager.isInvulnerable)
             {
                 return;
@@ -69,6 +69,7 @@ namespace OgreGame
             currentHealth = currentHealth - damage;
             healthBar.SetCurrentHealth(currentHealth);
 
+            // plays death animation and coroutine if player dies
             if(currentHealth <= 0)
             {
                 animatorHandler.PlayTargetAnimation("Death", true);
@@ -79,6 +80,7 @@ namespace OgreGame
 
         IEnumerator AfterDeath()
         {
+            // waits 10 seconds, returns player to last checkpoint, restores health and potions
             yield return new WaitForSeconds(10.0f);
             checkpoint.ReturnToCheckpoint();
             currentHealth = maxHealth;
@@ -90,11 +92,13 @@ namespace OgreGame
 
         public void Heal(int amount)
         {
+            
             StartCoroutine(HealAfterTime(amount, 1.0f));
         }
 
         IEnumerator HealAfterTime(int amount, float time)
         {
+            // restores health after a short duration after drinking
             yield return new WaitForSeconds(time);
             if (currentHealth + amount <= maxHealth)
             {
@@ -112,6 +116,7 @@ namespace OgreGame
 
         public void TakeStaminaDamage(float damage)
         {
+            // reduces stamina once player does certain actions
             if (currentStamina - damage > 0)
             {
                 currentStamina = currentStamina - damage;
@@ -127,6 +132,8 @@ namespace OgreGame
         
         public void RegenerateStamina()
         {
+            // checks if the player is already regenerating stamina
+            // resets cooldown if they are
             if (!coroutineRunning)
             {
                 StartCoroutine(RegenStamina());
@@ -140,6 +147,8 @@ namespace OgreGame
 
         IEnumerator RegenStamina()
         {
+            // slowly increases stamina after a delay
+            // delay time depends on whether the player just hit 0 stamina or not
             coroutineRunning = true;
             if (currentStamina > 0 && currentStamina < maxStamina)
             {

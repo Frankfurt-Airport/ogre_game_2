@@ -1,3 +1,5 @@
+// Written by Henry Schmidt
+
 using UnityEngine;
 
 public class KingBossAnimation : MonoBehaviour
@@ -8,12 +10,7 @@ public class KingBossAnimation : MonoBehaviour
     {
         animator = GetComponent<Animator>();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    // enables/disables animator bools
     public void EnableIsAttacking()
     {
         animator.SetBool("IsAttacking", true);

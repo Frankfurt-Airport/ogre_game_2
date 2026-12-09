@@ -1,3 +1,5 @@
+// Written by Henry Schmidt
+
 using UnityEngine;
 
 namespace OgreGame
@@ -7,6 +9,7 @@ namespace OgreGame
 
         private Animator animator;
 
+        // enables/disables animator bools
         public void EnableIsAttacking()
         {
             animator.SetBool("IsAttacking", true);
@@ -24,10 +27,5 @@ namespace OgreGame
             animator = GetComponent<Animator>();
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
     }
 }
