@@ -1,3 +1,5 @@
+// Written by Henry Schmidt
+
 using UnityEngine;
 
 namespace OgreGame
@@ -14,8 +16,10 @@ namespace OgreGame
             anim = GetComponentInParent<Animator>();
         }
 
+        
         private void OnTriggerEnter(Collider other)
         {
+            // damages player if the gator is attacking and they hit the collider
             PlayerStats playerStats = other.GetComponent<PlayerStats>();
             if (playerStats != null && anim.GetBool("IsAttacking"))
             {

@@ -1,4 +1,5 @@
-using OgreGame;
+// Written by Henry Schmidt
+
 using UnityEngine;
 
 namespace OgreGame
@@ -10,6 +11,7 @@ namespace OgreGame
         public bool isInvulnerable;
 
         Animator anim;
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -20,6 +22,7 @@ namespace OgreGame
         // Update is called once per frame
         void Update()
         {
+            // updates animator bools
             inputHandler.IsInteracting = anim.GetBool("IsInteracting");
             inputHandler.rollFlag = false;
             inputHandler.clickTestFlag = false;

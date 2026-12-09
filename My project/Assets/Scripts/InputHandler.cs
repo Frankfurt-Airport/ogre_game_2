@@ -1,3 +1,6 @@
+// Written by Henry Schmidt
+// Code sourced from https://youtu.be/LOC5GJ5rFFw
+
 using UnityEngine;
 
 namespace OgreGame

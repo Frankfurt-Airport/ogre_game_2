@@ -1,3 +1,5 @@
+// Written by Henry Schmidt and Melanie Veith
+
 using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
@@ -92,17 +94,6 @@ namespace OgreGame
                 float distanceToPlayer = Vector3.Distance(targetTransform.position, transform.position);
                 if (playerInRange)
                 {
-                    /* need to figure out how to not play animations while animation is already playing
-                    float animationChooser = Random.value * 10;
-                    if (animationChooser < 5.0f)
-                    {
-                        animator.Play("Attack1");
-                    }
-                    else
-                    {
-                        animator.Play("Attack2");
-                    }
-                    */
                     StartCoroutine(BossAttacking());
                 }
                 else
