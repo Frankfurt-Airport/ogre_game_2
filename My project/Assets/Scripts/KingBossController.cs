@@ -65,7 +65,8 @@ namespace OgreGame
             bossAttacking = false;
         }
 
-
+        // same thing as gator boss
+        // if boss collider is touching player collider, then player "in range"
         void OnTriggerStay(Collider other)
         {
             if (other.tag == "Player")
@@ -83,6 +84,7 @@ namespace OgreGame
 
 
         // Update is called once per frame
+        // checks for conditions and runs coroutines
         void Update()
         {
             if (fogGate.activated && !animator.GetBool("IsDead") && !coroutineRunning)
@@ -112,6 +114,7 @@ namespace OgreGame
 
             healthBar.SetCurrentHealth(health.CurrentHealth);
         }
+        // coroutines
 
         IEnumerator BossAttacking()
         {
@@ -140,6 +143,7 @@ namespace OgreGame
             coroutineRunning = false;
             animator.Play("Idle2");
         }
+        // visualize field of view of boss in the scene editor
 
         void OnDrawGizmosSelected()
         {

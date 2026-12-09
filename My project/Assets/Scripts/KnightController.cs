@@ -1,6 +1,10 @@
+// written by Melanie Veith
+// some code from https://www.youtube.com/watch?v=xppompv1DBg
+
 using System.Security;
 using UnityEngine;
 
+// very similar to goblin controller since enemies attack the same way
 public class KnightController : MonoBehaviour
 {
     public float fieldOfView = 10f;
@@ -15,10 +19,11 @@ public class KnightController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        // knight will follow player ("target")
         float distance = Vector3.Distance(target.position, transform.position);
+        // animator part I
         if (!animator.GetBool("IsDead"))
         {
             if (distance < 2)
@@ -44,7 +49,7 @@ public class KnightController : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, fieldOfView);
     }
-
+    // animator part II
     public void EnableIsAttacking()
     {
         animator.SetBool("IsAttacking", true);

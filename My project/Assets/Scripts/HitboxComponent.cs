@@ -1,4 +1,10 @@
-﻿using UnityEngine;
+﻿// this script came with the health bar asset from the Unity Asset Store
+// commented by Melanie Veith
+
+// parent class for hitbox
+// get and set health
+
+using UnityEngine;
 
 namespace Ilumisoft.HealthSystem
 {

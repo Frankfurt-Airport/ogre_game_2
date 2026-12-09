@@ -12,6 +12,8 @@ namespace Ilumisoft.HealthSystem
     /// </summary>
     [RequireComponent(typeof(Collider))]
     [AddComponentMenu("Health System/Hitbox")]
+    // if player hits hitbox, then damage will be applied to the enemy
+    // this script was used for enemies only
     public class Hitbox : HitboxComponent
     {
         [field: SerializeField]
@@ -19,7 +21,8 @@ namespace Ilumisoft.HealthSystem
 
         [Range(0f, 1f)]
         public float damageMultiplier = 1.0f;
-
+        // if health component is missing
+        // get the health component from parent class hitbox component
         void Reset()
         {
             if (Health == null)
@@ -27,7 +30,6 @@ namespace Ilumisoft.HealthSystem
                 Health = GetComponentInParent<HealthComponent>();
             }
         }
-
         public override void ApplyDamage(float damageAmount)
         {
             if (isActiveAndEnabled && Health != null)
