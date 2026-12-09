@@ -1,3 +1,6 @@
+// Written by Henry Schmidt
+// Code sourced from https://www.youtube.com/watch?v=LOC5GJ5rFFw
+
 using UnityEngine;
 
 
@@ -27,6 +30,7 @@ namespace OgreGame
         public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement, bool isSprinting)
         {
             #region Vertical
+            // takes in movement values and updates the animator blend tree with those values
             float v = 0;
             if (verticalMovement > 0 && verticalMovement < 0.55f)
             {
@@ -50,6 +54,7 @@ namespace OgreGame
             #endregion
 
             #region horizontal
+            // takes in movement values and updates the animator blend tree with those values
             float h = 0;
             if(horizontalMovement > 0 && horizontalMovement < 0.55f)
             {
@@ -87,6 +92,8 @@ namespace OgreGame
 
         public void PlayTargetAnimation(string targetAnim, bool IsInteracting)
         {
+            // queues the specified animation
+            // IsInteracting = true makes it so the player cannot do other things (attacking, moving, etc.) while the animation is playing
             anim.applyRootMotion = IsInteracting;
             anim.SetBool("IsInteracting", IsInteracting);
             anim.CrossFade(targetAnim, 0.2f);
@@ -94,16 +101,19 @@ namespace OgreGame
 
         public void CanRotate()
         {
+            // used to re-enable rotation after some methods disable it
             canRotate = true;
         }
 
         public void StopRotation()
         {
+            // used to disable rotation when the player is not supposed to be able to (after death for example)
             canRotate = false;
         }
 
         private void OnAnimatorMove()
         {
+            // 
             if(inputHandler.IsInteracting == false)
             {
                 return;
@@ -117,13 +127,12 @@ namespace OgreGame
             newMovement.rigidbody.linearVelocity = velocity;
         }
 
-        public bool IsAnimationPlaying(string stateName, int layerIndex = 0)
-        {
-            AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(layerIndex);
 
-            return stateInfo.IsName(stateName) && stateInfo.normalizedTime < 1.0f;
-        }
-
+        /*
+         * these enable or disable certain animator bools
+         * isInvulnerable ones are used during dodge rolls to grant immunity frames
+         * 
+         */
         public void EnableIsInvulnerable()
         {
             anim.SetBool("isInvulnerable", true);
@@ -140,18 +149,6 @@ namespace OgreGame
         public void DisableIsAttacking()
         {
             anim.SetBool("IsAttacking", false);
-        }
-
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
         }
     }
 }
