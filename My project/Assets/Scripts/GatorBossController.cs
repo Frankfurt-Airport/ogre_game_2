@@ -1,3 +1,5 @@
+// Written by Melanie Veith and Henry Schmidt
+
 using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
@@ -60,7 +62,8 @@ namespace OgreGame
             otherCoroutineRunning = false;
         }
 
-
+        // if collider on player and collider on gator are touching
+        // player is "in range" 
         void OnTriggerStay(Collider other)
         {
             if(other.tag == "Player")
@@ -68,6 +71,7 @@ namespace OgreGame
                 playerInRange = true;
             }
         }
+        // otherwise player is not "in range"
         void OnTriggerExit(Collider other)
         {
             if (other.tag == "Player")
@@ -80,6 +84,7 @@ namespace OgreGame
         // Update is called once per frame
         void Update()
         {
+            // checks for activated conditions
             if (fogGate.activated && !animator.GetBool("IsDead") && !coroutineRunning)
             {
                 StartCoroutine(BossActive());
@@ -89,17 +94,6 @@ namespace OgreGame
                 float distanceToPlayer = Vector3.Distance(targetTransform.position, transform.position);
                 if (playerInRange)
                 {
-                    /* need to figure out how to not play animations while animation is already playing
-                    float animationChooser = Random.value * 10;
-                    if (animationChooser < 5.0f)
-                    {
-                        animator.Play("Attack1");
-                    }
-                    else
-                    {
-                        animator.Play("Attack2");
-                    }
-                    */
                     animator.Play("Attack1");
                 }
                 else
@@ -115,7 +109,7 @@ namespace OgreGame
 
             healthBar.SetCurrentHealth(health.CurrentHealth);
         }
-
+        // coroutines
         IEnumerator BossActive()
         {
             coroutineRunning = true;
@@ -136,6 +130,7 @@ namespace OgreGame
             animator.Play("Idle");
         }
 
+        // shows field of view for boss in scene editor
         void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;

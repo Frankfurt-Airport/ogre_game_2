@@ -1,4 +1,7 @@
-﻿using System.Collections;
+﻿// this script came with the health bar asset from the Unity Asset Store
+// but was edited by Melanie Veith and Henry Schmidt
+// and efforts were taken to understand how the code works
+using System.Collections;
 using System.Diagnostics;
 using System.Reflection;
 using UnityEngine;
@@ -107,7 +110,9 @@ namespace Ilumisoft.HealthSystem
             if (Mathf.Abs(changeAmount) > 0.0f)
             {
                 OnHealthChanged?.Invoke(changeAmount);
-
+            // part edited by Melanie Veith and Henry Schmidt
+            // there was nothing in the "if" statement originally
+            // so code was added for when the enemy dies (this health code is used for enemies only)
                 if (CurrentHealth <= 0.0f)
                 {
                     OnHealthEmpty?.Invoke();
@@ -115,10 +120,12 @@ namespace Ilumisoft.HealthSystem
                     animator.SetBool("IsDead", true);
 
                     float deathDuration;
+                    // the bodies of basic enemies will disappear after 2.5 seconds
                     if (maxHealth < 600)
                     {
                         deathDuration = 2.5f;
                     }
+                    // the bodies of bosses will disappear after 7.5 seconds
                     else
                     {
                         deathDuration = 7.5f;
@@ -129,6 +136,8 @@ namespace Ilumisoft.HealthSystem
                 }
             }
         }
+        // also added Coroutine
+        // after 2.5 seconds or 7.5 seconds, the enemy's body will disappear
         IEnumerator ExecuteAfterTime(float time)
         {
             yield return new WaitForSeconds(time);

@@ -1,4 +1,7 @@
-﻿using UnityEngine;
+﻿// this script came with the health bar asset from the Unity Asset Store
+// commented by Melanie Veith
+
+using UnityEngine;
 
 namespace Ilumisoft.HealthSystem
 {

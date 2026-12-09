@@ -1,13 +1,16 @@
+// written by Melanie Veith
+
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.AI;
 public class GoblinController : MonoBehaviour
 {
+    // field of view for when the goblin can see player
     public float fieldOfView = 10f;
     private Animator animator;
     Transform target;
     NavMeshAgent agent;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // on start track player using navmesh
     void Start()
     {
         target = PlayerTracker.instance.player.transform;
@@ -18,7 +21,9 @@ public class GoblinController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // moves the goblin towards the player
         float distance = Vector3.Distance(target.position, transform.position);
+        // animations for goblin part I
         if (!animator.GetBool("IsDead"))
         {
             if (distance < 2)
@@ -44,6 +49,7 @@ public class GoblinController : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, fieldOfView);
     }
+    // animations for goblin part II
     public void EnableIsAttacking()
     {
         animator.SetBool("IsAttacking", true);

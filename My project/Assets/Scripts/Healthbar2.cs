@@ -1,3 +1,6 @@
+// this script came with the health bar asset from the Unity Asset Store
+// commented by Melanie Veith
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +57,6 @@ namespace Ilumisoft.HealthSystem.UI
             UpdateFillbar();
             UpdateVisibility();
         }
-
         private void AlignWithCamera()
         {
             transform.forward = Camera.main.transform.forward;
@@ -62,7 +64,7 @@ namespace Ilumisoft.HealthSystem.UI
 
         void UpdateFillbar()
         {
-            // Update the fill amount
+            // update how much of the health bar is full based on the current health
             float value = Mathf.InverseLerp(0, Health.MaxHealth, currentValue);
 
             fillImage.fillAmount = value;
@@ -74,7 +76,7 @@ namespace Ilumisoft.HealthSystem.UI
 
             if (canvas != null)
             {
-                // Hide if empty
+                // when the health bar is empty (enemy dead) hide the health bar
                 if (Mathf.Approximately(value, 0))
                 {
                     if (hideEmpty && canvas.gameObject.activeSelf)
@@ -82,7 +84,7 @@ namespace Ilumisoft.HealthSystem.UI
                         canvas.gameObject.SetActive(false);
                     }
                 }
-                // Make sure the canvas is enabled if health is not empty
+                // when health is not empty, make sure health bar is active
                 else if (value > 0 && canvas.gameObject.activeSelf == false)
                 {
                     canvas.gameObject.SetActive(true);
