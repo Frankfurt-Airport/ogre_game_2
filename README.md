@@ -1,2 +1,4 @@
-# ogre_game_2
-Ogreog
+# Ogre Game
+Soulslike Unity game where you play as an ogre and depose the evil king.
+
+
