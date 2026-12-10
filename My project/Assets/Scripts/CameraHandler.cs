@@ -47,8 +47,9 @@ namespace OgreGame
 
         public void FollowTarget(float delta)
         {
+            // has the camera follow the player
+            // smoothdamp (over lerp) is used for slightly less choppy updates
             Vector3 targetPosition = Vector3.SmoothDamp(myTransform.position, targetTransform.position, ref cameraFollowVelocity, delta / followSpeed);
-                //.Lerp(myTransform.position, targetTransform.position, delta / followSpeed);
             myTransform.position = targetPosition;
 
             HandleCameraCollision(delta);
@@ -57,6 +58,7 @@ namespace OgreGame
 
         public void HandleCameraRotation(float delta, float mouseXInput, float mouseYInput)
         {
+            // moves the camera pivot according to mouse movements
             lookAngle += (mouseXInput * lookSpeed)/delta;
             pivotAngle -= (mouseYInput * pivotSpeed) / delta;
             pivotAngle = Mathf.Clamp(pivotAngle, minPivot, maxPivot);
@@ -75,6 +77,7 @@ namespace OgreGame
 
         private void HandleCameraCollision(float delta)
         {
+            // prevents camera from going beneath floors or in walls
             targetPosition = defaultPosition;
             RaycastHit hit;
             Vector3 direction = cameraTransform.position - cameraPivotTransform.position;

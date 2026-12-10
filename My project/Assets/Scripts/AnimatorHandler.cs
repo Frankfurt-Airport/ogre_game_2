@@ -29,8 +29,10 @@ namespace OgreGame
 
         public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement, bool isSprinting)
         {
-            #region Vertical
             // takes in movement values and updates the animator blend tree with those values
+
+            #region Vertical
+
             float v = 0;
             if (verticalMovement > 0 && verticalMovement < 0.55f)
             {
@@ -54,7 +56,6 @@ namespace OgreGame
             #endregion
 
             #region horizontal
-            // takes in movement values and updates the animator blend tree with those values
             float h = 0;
             if(horizontalMovement > 0 && horizontalMovement < 0.55f)
             {
@@ -113,7 +114,7 @@ namespace OgreGame
 
         private void OnAnimatorMove()
         {
-            // 
+            // moves the player in the interacting animation direction
             if(inputHandler.IsInteracting == false)
             {
                 return;

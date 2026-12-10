@@ -1,3 +1,6 @@
+// Written by Henry Schmidt
+// Code sourced from https://youtu.be/LOC5GJ5rFFw
+
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
@@ -46,6 +49,7 @@ namespace OgreGame
         Vector3 targetPosition;
         private void HandleRotation(float delta)
         {
+            // handles player rotation
             Vector3 targetDir = Vector3.zero;
             float moveOverride = inputHandler.moveAmount;
             targetDir = cameraObject.forward * inputHandler.vertical;
@@ -68,6 +72,7 @@ namespace OgreGame
 
         public void HandleMovement(float delta)
         {
+            // handles player movement, direction, velocity
             moveDirection = cameraObject.forward * inputHandler.vertical;
             moveDirection += cameraObject.right * inputHandler.horizontal;
             moveDirection.Normalize();
@@ -90,6 +95,8 @@ namespace OgreGame
 
         public void HandleRollingAndSprinting(float delta)
         {
+            // handles rolling (sprinting unimplemented as of now)
+            // does not run if the player is interacting
             if (animatorHandler.anim.GetBool("IsInteracting")){
                 return;
             }
@@ -117,6 +124,8 @@ namespace OgreGame
 
         public void ClickAttackTest(float delta)
         {
+            // swings sword upon left click
+            // does not run if player is interacting
             if (animatorHandler.anim.GetBool("IsInteracting"))
             {
                 return;

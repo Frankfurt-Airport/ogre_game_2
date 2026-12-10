@@ -41,6 +41,7 @@ namespace OgreGame
 
         private void FixedUpdate()
         {
+            // camera follows player every frame
             float delta = Time.fixedDeltaTime;
             if(cameraHandler != null)
             {
@@ -51,6 +52,7 @@ namespace OgreGame
 
         public void OnEnable()
         {
+            // reads inputactions
             if (inputActions == null)
             {
                 inputActions = new PlayerControls();
@@ -71,12 +73,12 @@ namespace OgreGame
             MoveInput(delta);
             HandleRollInput(delta);
             HandleTestClick(delta);
-            HandleSprintInput(delta);
             HandleHealInput(delta);
         }
 
         private void MoveInput(float delta)
         {
+            // reads wasd/mouse inputs
             horizontal = movementInput.x;
             vertical = movementInput.y;
             moveAmount = Mathf.Clamp01(Mathf.Abs(horizontal) + Mathf.Abs(vertical));
@@ -84,6 +86,11 @@ namespace OgreGame
             mouseY = cameraInput.y;
         }
 
+
+        /*
+         * these methods check for interaction inputs:
+         * space bar, left click, e
+         */
         private void HandleRollInput(float delta)
         {
             rollInput = inputActions.PlayerActions.Roll.triggered;
@@ -100,16 +107,6 @@ namespace OgreGame
             if (clickInput)
             {
                 clickTestFlag = true;
-            }
-        }
-
-        private void HandleSprintInput(float delta)
-        {
-            sprintInput = inputActions.PlayerActions.Sprint.triggered;
-
-            if (sprintInput)
-            {
-                sprintFlag = true;
             }
         }
 
